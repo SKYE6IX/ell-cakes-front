@@ -6,7 +6,7 @@ import { GET_REVEIW_QUERY } from "../operation";
 import "./review.scss";
 
 function Reviews() {
-  const { data } = useQuery(GET_REVEIW_QUERY);
+  const { data, error } = useQuery(GET_REVEIW_QUERY);
   const reviews = useMemo(() => data?.reviews ?? [], [data]);
 
   const DEFAULT_SLIDE_WIDTH = 400;
@@ -30,6 +30,8 @@ function Reviews() {
       window.removeEventListener("resize", getWindowWidth);
     };
   }, [data, reviews]);
+
+  console.log("An error occur => ", error);
 
   return (
     <section className="review-section">
