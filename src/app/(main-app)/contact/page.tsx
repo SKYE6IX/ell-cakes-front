@@ -99,15 +99,31 @@ function Contact() {
             </p>
           </div>
 
-          <div className="footer__link-wrapper-item">
+          <div className="footer__link-wrapper-item contact__messengers">
             <h4 className="footer__link-wrapper-item__title">Связаться:</h4>
-            <Link
-              href={tlUrl}
-              target="_blank"
-              className="footer__link-wrapper-item__text underline"
-            >
-              Написать в Telegram
-            </Link>
+            <div className="contact__messengers-list">
+              <Link
+                href={tlUrl}
+                target="_blank"
+                className="footer__link-wrapper-item__text underline"
+              >
+                Написать в Telegram
+              </Link>
+              <Link
+                href="https://max.ru/"
+                target="_blank"
+                className="footer__link-wrapper-item__text underline"
+              >
+                Написать в MAX
+              </Link>
+              <Link
+                href="https://wa.me/79651950599"
+                target="_blank"
+                className="footer__link-wrapper-item__text underline"
+              >
+                Написать в WhatsApp
+              </Link>
+            </div>
           </div>
 
           <div className="footer__link-wrapper-item">
