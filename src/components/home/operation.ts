@@ -83,7 +83,7 @@ export const GET_FEATURED_PRODUCTS_QUERY: TypedDocumentNode<
   }
 `;
 
-export const GET_REVEIW_QUERY: TypedDocumentNode<{ reviews: Review[] }> = gql`
+export const GET_REVEIW_QUERY: TypedDocumentNode<{ reviews: Review[] }, null> = gql`
   query Reviews {
     reviews {
       id
