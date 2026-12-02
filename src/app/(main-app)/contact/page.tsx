@@ -11,39 +11,51 @@ import { formatPhoneNumber } from "@/utils/formatPhoneNumber";
 import Loader from "@/components/loader/Loader";
 import "./contact.scss";
 
-const REQUEST_CALL: TypedDocumentNode<{ requestCall: string }, { phoneNumber: string }> = gql`
-  mutation RequestForCustomCake($phoneNumber: String!) {
-    requestCall(phoneNumber: $phoneNumber)
+const REQUEST_CALL: TypedDocumentNode<
+  { requestCall: string },
+  { name: string; phoneNumber: string }
+> = gql`
+  mutation RequestCall($name: String!, $phoneNumber: String!) {
+    requestCall(name: $name, phoneNumber: $phoneNumber)
   }
 `;
+
+interface FormInput {
+  name: string;
+  phoneNumber: string;
+}
 
 function Contact() {
   const url = new URL("https://t.me/Ell_Cakes");
   url.searchParams.set("text", "Здравствуйте! Хочу оформить заказ");
   const tlUrl = url.toString().replace(/\+/g, "%20");
 
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [showInputError, setShowInputError] = useState(false);
+  const [formInput, setFormInput] = useState<FormInput>({ name: "", phoneNumber: "" });
+  const [inputsError, setInputsError] = useState<string[]>([]);
 
-  const onInputChange = ({ value }: { name: string; value: string }) => {
-    setShowInputError(false);
-    setPhoneNumber(value);
+  const onInputChange = ({ name, value }: { name: string; value: string }) => {
+    setInputsError((prv) => prv.filter((errName) => errName !== name));
+    setFormInput((prvState) => ({ ...prvState, [name]: value }));
   };
 
   const [requestCall, { loading }] = useMutation(REQUEST_CALL, {
-    variables: {
-      phoneNumber,
-    },
+    variables: formInput,
     onCompleted() {
-      setPhoneNumber("");
+      setFormInput({ name: "", phoneNumber: "" });
       alert("Message Sent! 🚀");
     },
   });
 
   const handleSubmitRequest = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!phoneNumber.trim()) {
-      setShowInputError(true);
+    const emptyField = ["name", "phoneNumber"].every((field) => {
+      const isDefine = Boolean(formInput[field as keyof FormInput]);
+      if (!isDefine) {
+        setInputsError((prv) => [...prv, field]);
+      }
+      return isDefine;
+    });
+    if (!emptyField) {
       return;
     }
     requestCall();
@@ -60,12 +72,21 @@ function Contact() {
 
           <form className="contact__form-wrapper" onSubmit={handleSubmitRequest}>
             <Input
-              value={phoneNumber ? formatPhoneNumber(phoneNumber) : ""}
+              value={formInput.name}
+              name="name"
+              placeholder="Имя"
+              type="text"
+              onInputChange={onInputChange}
+              hasError={inputsError.includes("name")}
+            />
+
+            <Input
+              value={formInput.phoneNumber ? formatPhoneNumber(formInput.phoneNumber) : ""}
               name="phoneNumber"
               placeholder="Телефон"
               type="tel"
               onInputChange={onInputChange}
-              hasError={showInputError}
+              hasError={inputsError.includes("phoneNumber")}
             />
 
             <button className="contact__form-btn" type="submit" disabled={loading}>
