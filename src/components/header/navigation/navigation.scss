@@ -74,6 +74,13 @@
   text-decoration: underline;
 }
 
+.navigation__menu-item:first-of-type:hover,
+.navigation__sub-menu-item:hover {
+  @include max-breakpoint("md") {
+    text-decoration: none;
+  }
+}
+
 .navigation__menu-item .navigation__menu-item-label {
   cursor: pointer;
   transition: color 0.2s ease-in;

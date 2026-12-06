@@ -10,15 +10,17 @@ function Fillings() {
         <h2 className="fillings__title">Начинки</h2>
         <p className="fillings__text">
           Здесь собраны все наши начинки: что внутри каждой, минимальный вес и стоимость.
-          Понравившуюся начинку можно заказать в разделе «Ягодные торты» — выберите торт и
+          Понравившуюся начинку можно заказать в разделе «Авторские торты Ell Cakes» — выберите торт и
           укажите нужную начинку при оформлении заказа.
         </p>
-        <Link
-          href="/collections/yagodnye-torty"
-          className="fillings__action fillings__action--dark"
-        >
-          Перейти к ягодным тортам
-        </Link>
+        <div className="fillings__intro-actions">
+          <Link
+            href="/collections/yagodnye-torty"
+            className="fillings__action fillings__action--dark"
+          >
+            Авторские торты Ell Cakes
+          </Link>
+        </div>
       </div>
 
       <div className="fillings__list">

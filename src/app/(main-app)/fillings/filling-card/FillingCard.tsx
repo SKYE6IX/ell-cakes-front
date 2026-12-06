@@ -14,7 +14,7 @@ function FillingCard({ filling }: FillingCardProps) {
           src={filling.image}
           alt={`Начинка «${filling.name}» в разрезе`}
           fill
-          sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          sizes="(max-width: 600px) 50vw, (max-width: 912px) 33vw, 280px"
           className="filling-card__image"
         />
       </div>
@@ -24,9 +24,12 @@ function FillingCard({ filling }: FillingCardProps) {
 
         <div className="filling-card__prices">
           <p className="filling-card__price">
-            минимальный вес {filling.minWeight} - {filling.minWeightPrice}
+            минимальный вес <span className="filling-card__nowrap">{filling.minWeight}</span> -{" "}
+            <span className="filling-card__nowrap">{filling.minWeightPrice}</span>
           </p>
-          <p className="filling-card__price">1 кг - {filling.pricePerKg}</p>
+          <p className="filling-card__price">
+            1 кг - <span className="filling-card__nowrap">{filling.pricePerKg}</span>
+          </p>
         </div>
 
         <ul className="filling-card__description">

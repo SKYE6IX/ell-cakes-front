@@ -125,8 +125,8 @@ function Hero() {
           </p>
 
           {activeIndex === 0 ? (
-            <Link href="/collections" className="hero__product-link">
-              Заказать
+            <Link href="/collections/yagodnye-torty" className="hero__product-link">
+              Выбрать торт
             </Link>
           ) : (
             <Link
