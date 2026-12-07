@@ -1,12 +1,27 @@
 import FaqItem from "@/components/faq-item/FaqItem";
 import "./general-faq.scss";
 
+const telegramUrl = `https://t.me/Ell_Cakes?text=${encodeURIComponent(
+  "Здравствуйте! Хочу оформить заказ"
+)}`;
+
 const faqList = [
   {
     key: "faq-1",
     question: "Как сделать заказ?",
-    answer:
-      "Вы можете оформить заказ через наш сайт или написать нашему менеджеру в WhatsApp или Telegram.",
+    answer: (
+      <>
+        Вы можете оформить заказ через наш сайт или написать нашему менеджеру в{" "}
+        <a href="https://wa.me/79651950599" target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>{" "}
+        или{" "}
+        <a href={telegramUrl} target="_blank" rel="noopener noreferrer">
+          Telegram
+        </a>
+        .
+      </>
+    ),
   },
   {
     key: "faq-2",

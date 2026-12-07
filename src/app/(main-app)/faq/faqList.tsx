@@ -1,9 +1,24 @@
+const telegramUrl = `https://t.me/Ell_Cakes?text=${encodeURIComponent(
+  "Здравствуйте! Хочу оформить заказ"
+)}`;
+
 export const faqList = [
   {
     key: "faq-1",
     question: "Как сделать заказ?",
-    answer:
-      "Вы можете оформить заказ через наш сайт или связаться с нашим менеджером в WhatsApp или Telegram.",
+    answer: (
+      <>
+        Вы можете оформить заказ через наш сайт или связаться с нашим менеджером в{" "}
+        <a href="https://wa.me/79651950599" target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>{" "}
+        или{" "}
+        <a href={telegramUrl} target="_blank" rel="noopener noreferrer">
+          Telegram
+        </a>
+        .
+      </>
+    ),
   },
   {
     key: "faq-2",

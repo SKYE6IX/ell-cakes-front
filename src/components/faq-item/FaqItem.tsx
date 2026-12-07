@@ -1,12 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useState, ReactNode } from "react";
 import Plus from "../icons/Plus";
 import "./faq-item.scss";
 
 type FaqProps = {
   expandKey: string;
   question: string;
-  answer: string;
+  answer: ReactNode;
 };
 
 function FaqItem({ question, answer, expandKey }: FaqProps) {

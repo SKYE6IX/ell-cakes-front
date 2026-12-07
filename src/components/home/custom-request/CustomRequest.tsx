@@ -174,7 +174,7 @@ function CustomRequest() {
     }));
 
     if (date) {
-      const formatDate = date.toLocaleString("ru", { dateStyle: "full" });
+      const formatDate = date.toLocaleDateString("ru-RU");
       handleSetCustomReqState({ name: "eventDate", value: formatDate });
     }
   };
@@ -521,6 +521,7 @@ function CustomRequest() {
               <DatePicker
                 selected={customReqState.selectedDate}
                 onChange={setEventDateOption}
+                dateFormat="dd.MM.yyyy"
                 customInput={<CustomDateInput buttonRef={dateButtonRef} />}
                 popperTargetRef={dateButtonRef}
                 minDate={getFutureDate()}
