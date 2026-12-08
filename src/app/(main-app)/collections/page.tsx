@@ -1,12 +1,12 @@
 import Collection from "@/components/collection/Collection";
 
 async function page() {
-  const CATEGORY_NAME = "assortiment";
+  const CATEGORY_SLUG = "torty";
   return (
     <Collection
-      categorySlug={CATEGORY_NAME}
+      categorySlug={CATEGORY_SLUG}
       where={{
-        categories: { some: { parent: { slug: { equals: CATEGORY_NAME } } } },
+        categories: { some: { parent: { slug: { equals: CATEGORY_SLUG } } } },
       }}
     />
   );

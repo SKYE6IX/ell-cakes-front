@@ -9,16 +9,20 @@
   border-radius: 15px;
   border: 1px solid $bg-secondary;
   filter: grayscale(0);
+
+  cursor: pointer;
   @include max-breakpoint("s") {
     border-radius: 10px;
     gap: 15px;
     padding: 10px;
   }
 }
+
 .cart-item.in-flight {
   filter: grayscale(1);
   transition: filter 0.2s ease;
 }
+
 .cart-item__product-image-container {
   align-self: flex-start;
   border-radius: 15px;
@@ -31,14 +35,17 @@
     width: 90px;
   }
 }
+
 .cart-item__product-image {
   border-radius: inherit;
   object-fit: cover;
 }
+
 .cart-item__info {
   align-self: flex-start;
   @include flex-layout(column, none, none, 10px);
 }
+
 .cart-item__product-name {
   max-width: 350px;
   font-family: $font-manrope, sans-serif;
@@ -51,6 +58,7 @@
     font-size: 0.8125rem;
   }
 }
+
 .cart-item__details-wrapper {
   width: 100%;
   @include max-breakpoint("s") {
@@ -138,6 +146,7 @@
     font-size: 1rem;
   }
 }
+
 .cart-item__remove-item-btn {
   position: absolute;
   top: 15px;

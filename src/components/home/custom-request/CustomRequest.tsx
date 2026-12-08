@@ -407,7 +407,7 @@ function CustomRequest() {
                 onInputChange={handleSetCustomReqState}
                 placeholder="Леденцы, фотопечать, свой вариант"
                 name="decorations"
-                hasError={customReqState.errorFields.includes("decorations")}
+                hasError={false}
               />
             </div>
           </div>
@@ -421,7 +421,7 @@ function CustomRequest() {
                 onInputChange={handleSetCustomReqState}
                 placeholder="Например: С днём рождения, Маша!"
                 name="textDescription"
-                hasError={customReqState.errorFields.includes("textDescription")}
+                hasError={false}
               />
             </div>
 
@@ -433,7 +433,7 @@ function CustomRequest() {
                 onInputChange={handleSetCustomReqState}
                 placeholder="Молочные продукты, глютен, аллергий нет"
                 name="allergies"
-                hasError={customReqState.errorFields.includes("allergies")}
+                hasError={false}
               />
             </div>
           </div>

@@ -96,9 +96,11 @@ export const clearStateStorage = () => {
 
 const REQUIRED_FIELDS = {
   step_1: ["shape", "filling"],
-  step_2: ["stackLevel", "guestNum", "colorPallete", "decorations", "textDescription", "allergies"],
+  step_2: ["stackLevel", "guestNum", "colorPallete"],
   step_3: ["name", "phoneNumber", "address", "eventDate", "occassion"],
 };
+
+// "allergies", "textDescription", "decorations"
 
 type CustomRequestKey = keyof CustomRequestData;
 

@@ -229,6 +229,8 @@ function AuthenticationBlock({ authUser }: AuthenticationBlockProps) {
               >
                 Нет аккаунта? Создать!
               </button>
+
+              <Link href="/reset-password">Забыли свой пароль?</Link>
             </div>
           </form>
 

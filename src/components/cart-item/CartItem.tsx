@@ -1,11 +1,9 @@
-import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
 import { useMutation } from "@apollo/client/react";
 import CustomImage from "../custom-image/CustomImage";
-import PlusIcon from "@/components/icons/PlusIcon";
-import MinusIcon from "@/components/icons/MinusIcon";
 import CloseIcon from "@/components/icons/CloseIcon";
 import { CartItem as CartItemType, OrderDirection } from "@/types/__generated__/graphql";
-import { INCREASE_CART_ITEM, DECREASE_CART_ITEM, DELETE_CART_ITEM } from "../cart/operations";
+import { DELETE_CART_ITEM } from "../cart/operations";
 import { GET_CART_QUERY } from "../cart/operations";
 import { useWriteCartQuery } from "@/hooks/useWriteCartQuery";
 import { isCartOpenVar } from "@/lib/cache";
@@ -24,6 +22,8 @@ type CustomizationOption = {
 };
 
 function CartItem({ cartItem, mode }: CartItemProps) {
+  const router = useRouter();
+  const pathname = usePathname();
   const writeCartQuery = useWriteCartQuery();
 
   const operationVariable = {
@@ -32,29 +32,29 @@ function CartItem({ cartItem, mode }: CartItemProps) {
     orderImagesBy: [{ id: OrderDirection.Asc }],
   };
 
-  const [increaseCartItem, { loading: isCartIncreasing }] = useMutation(INCREASE_CART_ITEM, {
-    variables: operationVariable,
-    update(cache, { data }) {
-      if (data?.increaseCartItem) {
-        writeCartQuery(cache, data.increaseCartItem);
-      }
-    },
-  });
-
-  const [decreaseCartItem, { loading: isCartDecreaasing }] = useMutation(DECREASE_CART_ITEM, {
-    variables: operationVariable,
-    update(cache, { data }) {
-      if (data?.decreaseCartItem) {
-        writeCartQuery(cache, data.decreaseCartItem);
-      }
-    },
-    refetchQueries(result) {
-      if (result.data.decreaseCartItem === null) {
-        return [GET_CART_QUERY];
-      }
-      return [];
-    },
-  });
+  // Temporary disabled
+  // const [increaseCartItem, { loading: isCartIncreasing }] = useMutation(INCREASE_CART_ITEM, {
+  //   variables: operationVariable,
+  //   update(cache, { data }) {
+  //     if (data?.increaseCartItem) {
+  //       writeCartQuery(cache, data.increaseCartItem);
+  //     }
+  //   },
+  // });
+  // const [decreaseCartItem, { loading: isCartDecreaasing }] = useMutation(DECREASE_CART_ITEM, {
+  //   variables: operationVariable,
+  //   update(cache, { data }) {
+  //     if (data?.decreaseCartItem) {
+  //       writeCartQuery(cache, data.decreaseCartItem);
+  //     }
+  //   },
+  //   refetchQueries(result) {
+  //     if (result.data.decreaseCartItem === null) {
+  //       return [GET_CART_QUERY];
+  //     }
+  //     return [];
+  //   },
+  // });
 
   const [deleteCartItem, { loading: isCartItemDeleting }] = useMutation(DELETE_CART_ITEM, {
     variables: operationVariable,
@@ -71,7 +71,9 @@ function CartItem({ cartItem, mode }: CartItemProps) {
     },
   });
 
-  const loading = isCartDecreaasing || isCartIncreasing || isCartItemDeleting;
+  // Temporary disabled
+  // const loading = isCartDecreaasing || isCartIncreasing || isCartItemDeleting;
+  const loading = isCartItemDeleting;
 
   const getCustomizationIcon = (optionName: CustomizationOption["name"]) => {
     switch (optionName) {
@@ -90,27 +92,40 @@ function CartItem({ cartItem, mode }: CartItemProps) {
     isCartOpenVar(false);
   };
 
+  const openProductDetails = () => {
+    const productPath = `/product/${cartItem.product?.slug}`;
+    if (productPath === pathname) return;
+    router.push(productPath);
+    handleCloseModal();
+  };
+
+  const handleDeleteCartItem = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    e.stopPropagation();
+    deleteCartItem();
+  };
+
   return (
-    <div className={["cart-item", loading ? "in-flight" : ""].join(" ")}>
+    <div
+      className={["cart-item", loading ? "in-flight" : ""].join(" ")}
+      onClick={openProductDetails}
+    >
       <button
         className={`cart-item__remove-item-btn ${mode === "read-only" ? "hide" : ""}`}
         disabled={loading}
-        onClick={() => deleteCartItem()}
+        onClick={handleDeleteCartItem}
       >
         <CloseIcon />
       </button>
 
-      <Link href={`/product/${cartItem.product?.slug}`} onClick={handleCloseModal}>
-        <div className="cart-item__product-image-container">
-          <CustomImage
-            src={cartItem.product?.images![0].image?.url ?? ""}
-            alt={cartItem.product?.name || "Product Image"}
-            fill
-            className="cart-item__product-image"
-            loading="lazy"
-          />
-        </div>
-      </Link>
+      <div className="cart-item__product-image-container">
+        <CustomImage
+          src={cartItem.product?.images![0].image?.url ?? ""}
+          alt={cartItem.product?.name || "Product Image"}
+          fill
+          className="cart-item__product-image"
+          loading="lazy"
+        />
+      </div>
 
       <div className="cart-item__info">
         <h4 className="cart-item__product-name">{cartItem.product?.name}</h4>
@@ -135,7 +150,8 @@ function CartItem({ cartItem, mode }: CartItemProps) {
           ))}
         </div>
 
-        <div className={`cart-item__btn-wrapper ${mode === "read-only" ? "hide" : ""}`}>
+        {/* Temporary disabled */}
+        {/* <div className={`cart-item__btn-wrapper ${mode === "read-only" ? "hide" : ""}`}>
           <button className="cart-item__btn" disabled={loading} onClick={() => decreaseCartItem()}>
             <MinusIcon />
           </button>
@@ -143,7 +159,8 @@ function CartItem({ cartItem, mode }: CartItemProps) {
           <button className="cart-item__btn" disabled={loading} onClick={() => increaseCartItem()}>
             <PlusIcon />
           </button>
-        </div>
+        </div> */}
+
         <h5 className="cart-item__sub-total">{cartItem.subTotal} ₽</h5>
       </div>
     </div>

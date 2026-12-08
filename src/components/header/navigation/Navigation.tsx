@@ -7,14 +7,11 @@ import { isMenuOpenVar } from "@/lib/cache";
 import ArrowDown from "../../icons/ArrowDown";
 import { Category } from "@/types/__generated__/graphql";
 import "./navigation.scss";
-import { label } from "motion/react-client";
 
-const STATIC_NAV_MENU = [
-  // { href: "/quick-order", label: "Срочные заказы" },
-  { href: "/collaboration", label: "Сотрудничество" },
-  { href: "/contact", label: "КОНТАКТЫ" },
-  { href: "/delivery", label: "Доставка и оплата" },
-];
+const HOLIDAY_SLUG = "holiday";
+const STATIC_NAV_MENU = [{ href: "/contact", label: "КОНТАКТЫ" }];
+
+const CUPCAKE_NAV = { href: "/collections/pirozhnye", label: "Пирожные" };
 
 type NavigationProps = {
   categories: Category[] | null | undefined;
@@ -26,6 +23,7 @@ function Navigation({ categories }: NavigationProps) {
   const [isSubMenuActive, setIsSubMenuActive] = useState(false);
 
   const topLevelCategory = categories?.find((cat) => !cat.parent);
+  const holidayCatigories = categories?.filter((cat) => cat.parent?.slug === HOLIDAY_SLUG) ?? [];
 
   const subLevelCategories = categories
     ?.filter((cat) => cat.parent?.slug === topLevelCategory?.slug)
@@ -35,6 +33,20 @@ function Navigation({ categories }: NavigationProps) {
       if (b.priority === null) return -1;
       return a.priority - b.priority;
     });
+
+  const navigations =
+    holidayCatigories.length < 1
+      ? [CUPCAKE_NAV, ...STATIC_NAV_MENU]
+      : [
+          CUPCAKE_NAV,
+          ...holidayCatigories.map((cat) => {
+            return {
+              href: `/collections/${cat.slug}`,
+              label: cat.name as string,
+            };
+          }),
+          ...STATIC_NAV_MENU,
+        ];
 
   // Used on menu item and sub-menu item to close the menu when
   // click to naavigate
@@ -118,7 +130,7 @@ function Navigation({ categories }: NavigationProps) {
         </li>
 
         {/* Static navigation menu list */}
-        {STATIC_NAV_MENU.map((menu, i) => (
+        {navigations.map((menu, i) => (
           <li
             key={i + menu.label}
             className={["navigation__menu-item", pathname === menu.href ? "active" : ""].join(" ")}

@@ -1,8 +1,5 @@
 "use client";
-import {
-  ApolloNextAppProvider,
-  ApolloClient,
-} from "@apollo/client-integration-nextjs";
+import { ApolloNextAppProvider, ApolloClient } from "@apollo/client-integration-nextjs";
 import UploadHttpLink from "apollo-upload-client/UploadHttpLink.mjs";
 import { LocalState } from "@apollo/client/local-state";
 import { appCache } from "./lib/cache";
@@ -23,9 +20,5 @@ function makeClient() {
 }
 
 export function ApolloWrapper({ children }: React.PropsWithChildren) {
-  return (
-    <ApolloNextAppProvider makeClient={makeClient}>
-      {children}
-    </ApolloNextAppProvider>
-  );
+  return <ApolloNextAppProvider makeClient={makeClient}>{children}</ApolloNextAppProvider>;
 }

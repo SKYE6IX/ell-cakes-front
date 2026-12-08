@@ -2,7 +2,7 @@ import collectionDeliveryInfoImage from "./collection-delivery-section-image.png
 import { getTransliteration } from "@/utils/getTransliteration";
 const list = [
   {
-    name: "Ассортимент",
+    name: "Торты",
     description:
       "Сделаем Ваш праздник слаще - выберите торт, который удивит гостей и порадует именинника!",
     media: [

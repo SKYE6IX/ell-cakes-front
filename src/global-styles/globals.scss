@@ -53,15 +53,3 @@ span {
   min-height: 100vh;
   @include flex-layout(column, none, none, none);
 }
-
-.development {
-  position: fixed;
-  top: 0px;
-  z-index: 2000;
-
-  left: 50%;
-  transform: translateX(-50%);
-  background: $bg-secondary;
-  color: red;
-  padding: 10px 20px;
-}

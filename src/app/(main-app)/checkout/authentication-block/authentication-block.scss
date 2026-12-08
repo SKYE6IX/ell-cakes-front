@@ -75,7 +75,8 @@
   }
 }
 .authentication-block__switch-to-register-btn,
-.authentication-block__switch-to-login-btn {
+.authentication-block__switch-to-login-btn,
+.authentication-block__btn-wrapper a {
   align-self: flex-end;
   background: none;
   outline: none;
@@ -90,15 +91,13 @@
     align-self: flex-start;
   }
 }
+
 .authentication-block__login-error {
   font-family: $font-manrope, sans-serif;
   font-size: 0.875rem;
   line-height: 1.5;
   color: $dark-accent;
   font-weight: 500;
-}
-
-.authentication-block__need-help {
 }
 
 .authentication-block__need-help-heading {

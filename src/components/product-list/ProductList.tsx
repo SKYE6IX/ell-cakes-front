@@ -1,7 +1,6 @@
 import Link from "next/link";
 import CustomImage from "../custom-image/CustomImage";
 import { Product, ProductImage } from "@/types/__generated__/graphql";
-import AddToCartButton from "../add-to-cart-btn/AddToCartButton";
 import ProductNotFound from "../product-not-found/ProductNotFound";
 import "./product-list.scss";
 
@@ -87,7 +86,8 @@ function ProductList({ products }: ProductListProps) {
             </div>
           </Link>
 
-          <AddToCartButton
+          {/* Temporary disabled */}
+          {/* <AddToCartButton
             parentComponent="product-list"
             productPrice={product.fillings![0].variants![0].price!}
             addToCartArgs={{
@@ -97,8 +97,7 @@ function ProductList({ products }: ProductListProps) {
               compositionOptions: null,
               toppingOptionId: null,
             }}
-          />
-
+          /> */}
           <div className="product-card__banners">
             <ul className="product-card__banners-list">
               {product.badge && (

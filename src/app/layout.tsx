@@ -63,12 +63,7 @@ function RootLayout({ children }: { children: React.ReactNode }) {
         montserrat.variable,
       ].join(" ")}
     >
-      <body>
-        <div className="development">
-          <p>IN DEVELOPMENT</p>
-        </div>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
