@@ -158,6 +158,7 @@ function DeliveryOption({ cart, dispatch }: DeliveryAddressProps) {
         <DatePicker
           selected={selectedDate}
           onChange={handleOnDeliveryDateChange}
+          dateFormat="dd.MM.yyyy"
           customInput={<CustomDateInputWithButton buttonRef={dateButtonRef} />}
           popperTargetRef={dateButtonRef}
           minDate={getFutureDate(maxPreparationDays)}

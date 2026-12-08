@@ -99,7 +99,7 @@ function Contact() {
           <div className="footer__link-wrapper-item">
             <h4 className="footer__link-wrapper-item__title">Сотрудничество:</h4>
             <Link href="/collaboration" className="footer__link-wrapper-item__text underline">
-              Давайте сотрудничать.
+              Приглашаем к сотрудничеству.
             </Link>
           </div>
 
@@ -131,7 +131,7 @@ function Contact() {
                 Написать в Telegram
               </Link>
               <Link
-                href="https://max.ru/"
+                href="https://max.ru/join/TFuIaqIlI2m7_CXGqeQMcXk4At02JY3xn9ZWAGom2sk"
                 target="_blank"
                 className="footer__link-wrapper-item__text underline"
               >
