@@ -41,7 +41,7 @@ function Footer() {
               <h5 className="footer__contact-title">Будем на связи!</h5>
               <ul className="footer__contact-list">
                 <li className="footer__contact-list-item">
-                  <Link href="mailto:ellcakesofficial@gmail.com">ellcakesofficial@gmail.com</Link>
+                  <Link href="mailto:info@ellcakes.net">info@ellcakes.net</Link>
                 </li>
                 <li className="footer__contact-list-item">
                   <Link href="tel:+79651950599">+7(965)-195-05-99</Link>
@@ -56,13 +56,25 @@ function Footer() {
           </div>
           <div className="footer__social-media-wrapper">
             <div>
-              <Link className="footer__social-media-item" target="_blank" href="https://t.me/by_ellcakes">
+              <Link
+                className="footer__social-media-item"
+                target="_blank"
+                href="https://t.me/by_ellcakes"
+              >
                 <Telegram />
               </Link>
-              <Link className="footer__social-media-item" target="_blank" href="https://www.instagram.com/ell_cakes?igsh=aTBobjM1cXYzc2Y4">
+              <Link
+                className="footer__social-media-item"
+                target="_blank"
+                href="https://www.instagram.com/ell_cakes?igsh=aTBobjM1cXYzc2Y4"
+              >
                 <Instagram />
               </Link>
-              <Link className="footer__social-media-item" target="_blank" href="https://wa.me/79651950599">
+              <Link
+                className="footer__social-media-item"
+                target="_blank"
+                href="https://wa.me/79651950599"
+              >
                 <WhatsApp />
               </Link>
             </div>

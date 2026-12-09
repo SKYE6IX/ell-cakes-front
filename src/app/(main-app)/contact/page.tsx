@@ -106,10 +106,10 @@ function Contact() {
           <div className="footer__link-wrapper-item">
             <h4 className="footer__link-wrapper-item__title">Почта:</h4>
             <Link
-              href="mailto:ellcakesofficial@gmail.com"
+              href="mailto:info@ellcakes.net"
               className="footer__link-wrapper-item__text underline"
             >
-              ellcakesofficial@gmail.com
+              info@ellcakes.net
             </Link>
           </div>
 
