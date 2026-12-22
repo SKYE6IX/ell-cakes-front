@@ -14,6 +14,8 @@ COPY src ./src
 
 COPY public ./public
 
+COPY mock-data.ts .
+
 COPY env.d.ts .
 
 COPY ymaps.d.ts .
