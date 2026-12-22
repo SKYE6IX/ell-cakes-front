@@ -16,6 +16,8 @@ COPY public ./public
 
 COPY mock-data.ts .
 
+COPY jest.setup.ts .
+
 COPY env.d.ts .
 
 COPY ymaps.d.ts .
