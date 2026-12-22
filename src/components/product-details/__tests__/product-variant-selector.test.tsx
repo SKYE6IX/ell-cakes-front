@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ProductVariantSelector from "../product-variant-selector/ProductVariantSelector";
-import { mockProduct } from "mock-data";
+import { mockProduct } from "../../../../mock-data";
 
 describe("Product variant selector", () => {
   it("render initial weight value and price", () => {
@@ -12,7 +12,7 @@ describe("Product variant selector", () => {
         variantType={mockProduct.variantType!}
         variants={mockProduct.fillings![0].variants!}
         dispatch={mockDispatch}
-      />
+      />,
     );
 
     // Assert
@@ -23,12 +23,8 @@ describe("Product variant selector", () => {
     expect(variantPrice).toBeInTheDocument();
     expect(variantWeight).toBeInTheDocument();
 
-    expect(variantPrice).toHaveTextContent(
-      String(mockProduct.fillings![0].variants![0].price)
-    );
-    expect(variantWeight).toHaveTextContent(
-      String(mockProduct.fillings![0].variants![0].weight)
-    );
+    expect(variantPrice).toHaveTextContent(String(mockProduct.fillings![0].variants![0].price));
+    expect(variantWeight).toHaveTextContent(String(mockProduct.fillings![0].variants![0].weight));
   });
 
   it("render diffrent weight value and price when increase", async () => {
@@ -40,15 +36,13 @@ describe("Product variant selector", () => {
         variantType={mockProduct.variantType!}
         variants={mockProduct.fillings![0].variants!}
         dispatch={mockDispatch}
-      />
+      />,
     );
 
     // Assert
     const variantWeight = screen.getByTestId("product-variant-weight");
     const variantPrice = screen.getByTestId("product-variant-price");
-    const variantIncreaseBtn = screen.getByTestId(
-      "product-variant-increase-btn"
-    );
+    const variantIncreaseBtn = screen.getByTestId("product-variant-increase-btn");
 
     // Act
     await user.click(variantIncreaseBtn);
@@ -57,11 +51,7 @@ describe("Product variant selector", () => {
       payload: mockProduct.fillings![0].variants![1],
     });
 
-    expect(variantPrice).toHaveTextContent(
-      String(mockProduct.fillings![0].variants![1].price)
-    );
-    expect(variantWeight).toHaveTextContent(
-      String(mockProduct.fillings![0].variants![1].weight)
-    );
+    expect(variantPrice).toHaveTextContent(String(mockProduct.fillings![0].variants![1].price));
+    expect(variantWeight).toHaveTextContent(String(mockProduct.fillings![0].variants![1].weight));
   });
 });

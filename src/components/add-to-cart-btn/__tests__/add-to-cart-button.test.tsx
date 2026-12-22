@@ -12,9 +12,7 @@ const addToCart: Cart = {
     {
       __typename: "CartItem",
       cart: null,
-      compositionSnapShot: undefined,
       createdAt: undefined,
-      customizationsSnapShot: undefined,
       id: "mock-id-cart",
       product: null,
       quantity: null,
@@ -23,6 +21,8 @@ const addToCart: Cart = {
       unitPrice: null,
       updatedAt: undefined,
       variant: null,
+      compositions: undefined,
+      customizations: undefined,
     },
   ],
   cartItemsCount: null,
@@ -68,7 +68,7 @@ describe("Add to cart button Component ", () => {
           parentComponent="product-details"
           addToCartArgs={variables}
         />
-      </MockedProvider>
+      </MockedProvider>,
     );
 
     // Assert
@@ -89,7 +89,7 @@ describe("Add to cart button Component ", () => {
           parentComponent="product-details"
           addToCartArgs={variables}
         />
-      </MockedProvider>
+      </MockedProvider>,
     );
 
     // Assert

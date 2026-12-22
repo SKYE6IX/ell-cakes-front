@@ -1,16 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { MockedProvider } from "@apollo/client/testing/react";
-import {
-  IS_EMAIL_IN_USE,
-  IS_PHONE_NUMBER_IN_USE,
-} from "@/hooks/useUserDataExistQuery";
+import { IS_EMAIL_IN_USE, IS_PHONE_NUMBER_IN_USE } from "@/hooks/useUserDataExistQuery";
 import { REGISTER_USER } from "@/hooks/useRegisterUserMutation";
 import { GET_CART_QUERY } from "@/components/cart/operations";
-import {
-  OrderDirection,
-  RegisterUserInput,
-  User,
-} from "@/types/__generated__/graphql";
+import { OrderDirection, RegisterUserInput, User } from "@/types/__generated__/graphql";
 import RegistrationPage from "../page";
 
 const mockRegister: RegisterUserInput = {
@@ -27,7 +20,7 @@ const returnUser: User = {
   email: null,
   firstOrderDiscountEligible: null,
   id: "",
-  isPhoneNumberVerified: null,
+
   lastLogin: undefined,
   name: null,
   orders: null,
@@ -39,11 +32,14 @@ const returnUser: User = {
   payments: null,
   paymentsCount: null,
   phoneNumber: null,
-  phoneNumberToken: null,
-  phoneNumberVerificationIssuedAt: undefined,
-  phoneNumberVerificationRedeemedAt: undefined,
   role: null,
   updatedAt: undefined,
+  isUserVerified: null,
+  orderBeneficiaries: null,
+  orderBeneficiariesCount: null,
+  userVerificationToken: null,
+  userVerificationTokenIssuedAt: undefined,
+  userVerificationTokenRedeemedAt: undefined,
 };
 
 const mocks = [
@@ -90,7 +86,7 @@ describe("Registration page component", () => {
     render(
       <MockedProvider mocks={mocks}>
         <RegistrationPage />
-      </MockedProvider>
+      </MockedProvider>,
     );
 
     // Assert

@@ -13,7 +13,6 @@ const returnUser: User = {
   email: null,
   firstOrderDiscountEligible: null,
   id: "",
-  isPhoneNumberVerified: null,
   lastLogin: undefined,
   name: null,
   orders: null,
@@ -25,11 +24,14 @@ const returnUser: User = {
   payments: null,
   paymentsCount: null,
   phoneNumber: null,
-  phoneNumberToken: null,
-  phoneNumberVerificationIssuedAt: undefined,
-  phoneNumberVerificationRedeemedAt: undefined,
   role: null,
   updatedAt: undefined,
+  isUserVerified: null,
+  orderBeneficiaries: null,
+  orderBeneficiariesCount: null,
+  userVerificationToken: null,
+  userVerificationTokenIssuedAt: undefined,
+  userVerificationTokenRedeemedAt: undefined,
 };
 
 const mocks = [
@@ -62,7 +64,7 @@ describe("Login page component", () => {
     render(
       <MockedProvider mocks={mocks}>
         <Login />
-      </MockedProvider>
+      </MockedProvider>,
     );
 
     // Assert
