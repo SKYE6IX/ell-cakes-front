@@ -2,12 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { QueryRef, useReadQuery } from "@apollo/client/react";
 import { MockedProvider } from "@apollo/client/testing/react";
 import ProductInfoPanel from "../product-info-panel/ProductInfoPanel";
-import { mockProduct } from "mock-data";
-import {
-  MixBoxProduct,
-  Product,
-  ProductFilling,
-} from "@/types/__generated__/graphql";
+import { mockProduct } from "../../../../mock-data";
+import { MixBoxProduct, Product, ProductFilling } from "@/types/__generated__/graphql";
 
 jest.mock("@apollo/client/react", () => ({
   ...jest.requireActual("@apollo/client/react"),
@@ -44,7 +40,7 @@ describe("Product Info Panel", () => {
           fillingsQueryRef={mockFillingsRef}
           mixBoxQueryRef={mockMixBoxRef}
         />
-      </MockedProvider>
+      </MockedProvider>,
     );
     // Assert
     const productTitle = screen.getByTestId("product-title");
@@ -83,15 +79,13 @@ describe("Product Info Panel", () => {
           fillingsQueryRef={mockFillingsRef}
           mixBoxQueryRef={mockMixBoxRef}
         />
-      </MockedProvider>
+      </MockedProvider>,
     );
 
     // Assert
     const productDescription = screen.getByTestId("product-description");
     // Act
     expect(productDescription).toBeInTheDocument();
-    expect(productDescription).toHaveTextContent(
-      String(mockProduct.baseDescription)
-    );
+    expect(productDescription).toHaveTextContent(String(mockProduct.baseDescription));
   });
 });

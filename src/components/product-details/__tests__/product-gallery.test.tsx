@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { QueryRef, useReadQuery } from "@apollo/client/react";
 import ProductGallery from "../product-gallery/ProductGallery";
-import { mockProduct } from "mock-data";
+import { mockProduct } from "../../../../mock-data";
 import { ProductImage, ProductVideo } from "@/types/__generated__/graphql";
 
 jest.mock("@apollo/client/react");
@@ -39,12 +39,7 @@ describe("Product Gallery Component", () => {
       }
     });
 
-    render(
-      <ProductGallery
-        imagesQueryRef={mockImageRef}
-        videoQueryRef={mockVideoRef}
-      />
-    );
+    render(<ProductGallery imagesQueryRef={mockImageRef} videoQueryRef={mockVideoRef} />);
 
     // Act
     const productImages = screen.getAllByTestId("product-image-view");
@@ -73,12 +68,7 @@ describe("Product Gallery Component", () => {
       }
     });
 
-    render(
-      <ProductGallery
-        imagesQueryRef={mockImageRef}
-        videoQueryRef={mockVideoRef}
-      />
-    );
+    render(<ProductGallery imagesQueryRef={mockImageRef} videoQueryRef={mockVideoRef} />);
 
     // Act
     const imagesThumbnails = screen.getAllByTestId("product-image-thumbnail");

@@ -1,10 +1,15 @@
+import { MockedProvider } from "@apollo/client/testing/react";
 import { render, screen } from "@testing-library/react";
-import Colaboration from "../page";
+import Collaboration from "../page";
 
-describe("Colaboration page", () => {
+describe("Collaboration page", () => {
   it("render colaboration content", () => {
     // Arrange
-    render(<Colaboration />);
+    render(
+      <MockedProvider>
+        <Collaboration />
+      </MockedProvider>,
+    );
 
     // Assert
     const title = screen.getByRole("heading", { level: 2 });
