@@ -131,6 +131,7 @@ export const GET_PRODUCT_IMAGES_QUERY: TypedDocumentNode<
   ) {
     productImages(orderBy: $orderImageBy, where: $where) {
       id
+      isMain
       image {
         id
         url

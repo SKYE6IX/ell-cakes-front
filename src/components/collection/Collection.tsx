@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import ProductListSkeleton from "../product-list/ProductListSkeleton";
-import collectionDeliveryInfoImage from "./collection-delivery-section-image.png";
 import CandleCakeIcon from "../icons/CandleCakeIcon";
 import PresentIcon from "../icons/PresentIcon";
 import SmileyIcon from "../icons/SmileyIcon";
@@ -133,7 +132,7 @@ function Collection({ categorySlug, where }: CollectionProps) {
 
         <div className="collection__delivery-info-image-container">
           <CustomImage
-            src={collectionDeliveryInfoImage}
+            src="/collection-images/default-cake-2.png"
             alt="An image used for giving information about delivery process"
             className="collection__delivery-info-image"
             fill

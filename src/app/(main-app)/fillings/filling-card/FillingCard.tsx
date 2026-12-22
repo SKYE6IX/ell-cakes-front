@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { Filling } from "../fillingsList";
+import CustomImage from "@/components/custom-image/CustomImage";
 import "./filling-card.scss";
 
 type FillingCardProps = {
@@ -10,7 +10,7 @@ function FillingCard({ filling }: FillingCardProps) {
   return (
     <article className="filling-card">
       <div className="filling-card__media">
-        <Image
+        <CustomImage
           src={filling.image}
           alt={`Начинка «${filling.name}» в разрезе`}
           fill

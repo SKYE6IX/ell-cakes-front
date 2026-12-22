@@ -10,20 +10,18 @@ type ProductGalleryProps = {
   videoQueryRef: QueryRef<{ productVideo: ProductVideo }>;
 };
 
-function ProductGallery({
-  imagesQueryRef,
-  videoQueryRef,
-}: ProductGalleryProps) {
+function ProductGallery({ imagesQueryRef, videoQueryRef }: ProductGalleryProps) {
   const { data: imagesData } = useReadQuery(imagesQueryRef);
 
   const { data: videoData } = useReadQuery(videoQueryRef);
 
-  const productImages = imagesData.productImages;
+  const productImages = [...imagesData.productImages].sort(
+    (a, b) => Number(b.isMain) - Number(a.isMain),
+  );
+
   const productVideo = videoData.productVideo;
 
-  const productMedia = productVideo
-    ? [...productImages, productVideo]
-    : [...productImages];
+  const productMedia = productVideo ? [...productImages, productVideo] : [...productImages];
 
   const [activeIdx, setActiveIdx] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -37,9 +35,7 @@ function ProductGallery({
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visibleSlide) {
-          const newIdx = slideItemRefs.current?.indexOf(
-            visibleSlide.target as HTMLDivElement
-          );
+          const newIdx = slideItemRefs.current?.indexOf(visibleSlide.target as HTMLDivElement);
           if (newIdx !== -1) {
             clearTimeout(timeout);
             timeout = setTimeout(() => {
@@ -51,7 +47,7 @@ function ProductGallery({
       {
         root: containerRef.current,
         threshold: 0.9,
-      }
+      },
     );
 
     slideItemRefs.current?.forEach((slideItem) => observer.observe(slideItem));
@@ -77,10 +73,7 @@ function ProductGallery({
         {productMedia.map((media, idx) => (
           <div
             key={media.id}
-            className={[
-              "product-gallery__thumbnail",
-              idx === activeIdx ? "active" : "",
-            ].join(" ")}
+            className={["product-gallery__thumbnail", idx === activeIdx ? "active" : ""].join(" ")}
             onClick={() => changeActiveIdx(idx)}
           >
             {media.__typename === "ProductImage" && (
@@ -113,10 +106,7 @@ function ProductGallery({
         {productMedia.map((media, idx) => (
           <div
             key={media.id}
-            className={[
-              "product-gallery__stack",
-              idx === activeIdx ? "show" : "",
-            ].join(" ")}
+            className={["product-gallery__stack", idx === activeIdx ? "show" : ""].join(" ")}
             ref={(el) => {
               if (el) {
                 slideItemRefs.current[idx] = el;

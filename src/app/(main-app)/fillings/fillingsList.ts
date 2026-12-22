@@ -12,7 +12,7 @@ export const fillingsList: Filling[] = [
   {
     key: "krasny-barkhat",
     name: "Красный бархат",
-    image: "/fillings-images/krasny-barkhat.jpg",
+    image: "https://storage.yandexcloud.net/ell-cakes-assets/krasny-barkhat.jpg",
     minWeight: "2.3 кг",
     minWeightPrice: "6.440 ₽",
     pricePerKg: "2.800 ₽",
@@ -21,7 +21,7 @@ export const fillingsList: Filling[] = [
   {
     key: "napoleon",
     name: "Наполеон",
-    image: "/fillings-images/napoleon.jpg",
+    image: "https://storage.yandexcloud.net/ell-cakes-assets/napoleon.jpg",
     minWeight: "2 кг",
     minWeightPrice: "5.000 ₽",
     pricePerKg: "2.500 ₽",
@@ -30,7 +30,7 @@ export const fillingsList: Filling[] = [
   {
     key: "chernichno-lavandovaya-simfoniya",
     name: "Чернично-лавандовая симфония",
-    image: "/fillings-images/chernichno-lavandovaya-simfoniya.jpg",
+    image: "https://storage.yandexcloud.net/ell-cakes-assets/chernichno-lavandovaya-simfoniya.jpg",
     minWeight: "2.3 кг",
     minWeightPrice: "6.440 ₽",
     pricePerKg: "2.800 ₽",
@@ -39,7 +39,7 @@ export const fillingsList: Filling[] = [
   {
     key: "praga",
     name: "Прага",
-    image: "/fillings-images/praga.jpg",
+    image: "https://storage.yandexcloud.net/ell-cakes-assets/praga.jpg",
     minWeight: "2.3 кг",
     minWeightPrice: "6.440 ₽",
     pricePerKg: "2.800 ₽",
@@ -52,7 +52,7 @@ export const fillingsList: Filling[] = [
   {
     key: "yagodno-bananovy-milfey",
     name: "Ягодно-банановый мильфей",
-    image: "/fillings-images/yagodno-bananovy-milfey.jpg",
+    image: "https://storage.yandexcloud.net/ell-cakes-assets/yagodno-bananovy-milfey.jpg",
     minWeight: "1.5 кг",
     minWeightPrice: "4.650 ₽",
     pricePerKg: "3.100 ₽",
@@ -65,7 +65,7 @@ export const fillingsList: Filling[] = [
   {
     key: "snikers",
     name: "Сникерс",
-    image: "/fillings-images/snikers.jpg",
+    image: "https://storage.yandexcloud.net/ell-cakes-assets/snikers.jpg",
     minWeight: "2.5 кг",
     minWeightPrice: "7.750 ₽",
     pricePerKg: "3.100 ₽",
@@ -78,7 +78,7 @@ export const fillingsList: Filling[] = [
   {
     key: "karamelny-medovik-v-mindale",
     name: "Карамельный медовик в миндале",
-    image: "/fillings-images/karamelny-medovik-v-mindale.jpg",
+    image: "https://storage.yandexcloud.net/ell-cakes-assets/karamelny-medovik-v-mindale.jpg",
     minWeight: "2.5 кг",
     minWeightPrice: "7.000 ₽",
     pricePerKg: "2.500 ₽",
@@ -87,7 +87,7 @@ export const fillingsList: Filling[] = [
   {
     key: "ptichye-moloko",
     name: "Птичье молоко",
-    image: "/fillings-images/ptichye-moloko.jpg",
+    image: "https://storage.yandexcloud.net/ell-cakes-assets/ptichye-moloko.jpg",
     minWeight: "2 кг",
     minWeightPrice: "5.400 ₽",
     pricePerKg: "2.700 ₽",

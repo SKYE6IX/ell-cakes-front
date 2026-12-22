@@ -1,7 +1,7 @@
 import Link from "next/link";
 import FillingCard from "./filling-card/FillingCard";
-import "./fillings.scss";
 import { fillingsList } from "./fillingsList";
+import "./fillings.scss";
 
 function Fillings() {
   return (
@@ -10,8 +10,8 @@ function Fillings() {
         <h2 className="fillings__title">Начинки</h2>
         <p className="fillings__text">
           Здесь собраны все наши начинки: что внутри каждой, минимальный вес и стоимость.
-          Понравившуюся начинку можно заказать в разделе «Авторские торты Ell Cakes» — выберите торт и
-          укажите нужную начинку при оформлении заказа.
+          Понравившуюся начинку можно заказать в разделе «Авторские торты Ell Cakes» — выберите торт
+          и укажите нужную начинку при оформлении заказа.
         </p>
         <div className="fillings__intro-actions">
           <Link

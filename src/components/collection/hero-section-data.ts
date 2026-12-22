@@ -1,13 +1,13 @@
-import collectionDeliveryInfoImage from "./collection-delivery-section-image.png";
 import { getTransliteration } from "@/utils/getTransliteration";
+
 const list = [
   {
     name: "Торты",
     description:
       "Сделаем Ваш праздник слаще - выберите торт, который удивит гостей и порадует именинника!",
     media: [
-      { href: "/collection-images/cake-1.jpg", isVideo: false },
-      { href: collectionDeliveryInfoImage, isVideo: false },
+      { href: "/collection-images/default-cake-1.jpg", isVideo: false },
+      { href: "/collection-images/default-cake-2.png", isVideo: false },
     ],
   },
   {
@@ -15,8 +15,8 @@ const list = [
     description:
       "Пирожные, созданные для маленьких радостей. Нежные текстуры и сбалансированный вкус в каждой порции!",
     media: [
-      { href: "/collection-images/cupcakes-1.jpg", isVideo: false },
-      { href: "/collection-images/cupcakes-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/cupcakes-1.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/cupcakes-2.jpg", isVideo: false },
     ],
   },
   {
@@ -24,8 +24,14 @@ const list = [
     description:
       "Сладкий и волшебный Новый Год! Выбирайте праздничные торты и десерты, которые создадут настоящую сказку на вашем столе!",
     media: [
-      { href: "/collection-images/new-year-1.jpg", isVideo: false },
-      { href: "/collection-images/new-year-2.jpg", isVideo: false },
+      {
+        href: "https://storage.yandexcloud.net/ell-cakes-assets/new-year-banner-1.jpg",
+        isVideo: false,
+      },
+      {
+        href: "https://storage.yandexcloud.net/ell-cakes-assets/new-year-banner-2.jpg",
+        isVideo: false,
+      },
     ],
   },
   {
@@ -33,8 +39,8 @@ const list = [
     description:
       "Сделаем Ваш праздник слаще - выберите торт, который удивит гостей и порадует именинника!",
     media: [
-      { href: "/collection-images/birthday-1.jpg", isVideo: false },
-      { href: "/collection-images/birthday-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/birthday-1.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/birthday-2.jpg", isVideo: false },
     ],
   },
   {
@@ -42,8 +48,8 @@ const list = [
     description:
       "Создадим торт, который подчеркнет стиль вашей компании и станет главным украшением праздника коллег",
     media: [
-      { href: "/collection-images/corporate-1.jpg", isVideo: false },
-      { href: "/collection-images/corporate-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/corporate-1.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/corporate-2.jpg", isVideo: false },
     ],
   },
   {
@@ -51,8 +57,8 @@ const list = [
     description:
       "Яркие, вкусные и безопасные торты, которые вызывают восторг у детей и спокойствие у родителей",
     media: [
-      { href: "/collection-images/kids-1.jpg", isVideo: false },
-      { href: "/collection-images/kids-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/corporate-1.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/cupcakes-2.jpg", isVideo: false },
     ],
   },
   {
@@ -60,8 +66,8 @@ const list = [
     description:
       "Нежные вкусы, утонченный декор и идеальная подача - чтобы порадовать ту, кто заслуживает особенного",
     media: [
-      { href: "/collection-images/for-her-1.jpg", isVideo: false },
-      { href: "/collection-images/for-her-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/for-her-1.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/for-her-2.jpg", isVideo: false },
     ],
   },
   {
@@ -69,8 +75,8 @@ const list = [
     description:
       "Стильные, брутальные, с насыщенными вкусами! Идеальный выбор для сильных и уверенных",
     media: [
-      { href: "/collection-images/for-him-1.jpg", isVideo: false },
-      { href: "/collection-images/for-him-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/for-him-1.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/for-him-2.jpg", isVideo: false },
     ],
   },
   {
@@ -78,8 +84,8 @@ const list = [
     description:
       "Свежие, легкие и ароматные! Гармония натуральных ягод и нежных кремов в каждом кусочке",
     media: [
-      { href: "/collection-images/berries-1.jpg", isVideo: false },
-      { href: "/collection-images/berries-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/berries-1.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/berries-2.jpg", isVideo: false },
     ],
   },
   {
@@ -87,8 +93,8 @@ const list = [
     description:
       "Создадим торт Вашей мечты! Элегантный, изысканный и идеальный для вашего главного дня",
     media: [
-      { href: "/collection-images/wedding-1.jpg", isVideo: false },
-      { href: "/collection-images/wedding-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/wedding-1.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/wedding-2.jpg", isVideo: false },
     ],
   },
   {
@@ -96,8 +102,8 @@ const list = [
     description:
       "Маленькие тортики, которые дарят большие эмоции. Идеально подойдет для уютных праздников и сюрпризов!",
     media: [
-      { href: "/collection-images/bento-1.jpg", isVideo: false },
-      { href: "/collection-images/bento-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/bento-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/bento-2.jpg", isVideo: false },
     ],
   },
   {
@@ -105,8 +111,8 @@ const list = [
     description:
       "Маленькие тортики, которые дарят большие эмоции. Идеально подойдет для уютных праздников и сюрпризов!",
     media: [
-      { href: "/collection-images/bento-1.jpg", isVideo: false },
-      { href: "/collection-images/bento-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/bento-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/bento-2.jpg", isVideo: false },
     ],
   },
   {
@@ -114,8 +120,8 @@ const list = [
     description:
       "Маленькие тортики, которые дарят большие эмоции. Идеально подойдет для уютных праздников и сюрпризов!",
     media: [
-      { href: "/collection-images/bento-1.jpg", isVideo: false },
-      { href: "/collection-images/bento-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/bento-2.jpg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/bento-2.jpg", isVideo: false },
     ],
   },
   {
@@ -123,8 +129,8 @@ const list = [
     description:
       "Бенто-торты в виде очаровательных горшочков с живыми герберами - идеальный подарок на 8 марта, символизирующий весну и нежность",
     media: [
-      { href: "/collection-images/woman-day-1.jpeg", isVideo: false },
-      { href: "/collection-images/woman-day-2.jpeg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/woman-day-1.jpeg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/woman-day-2.jpeg", isVideo: false },
     ],
   },
   {
@@ -132,7 +138,7 @@ const list = [
     description:
       "Пасха - это вкус тепла, уюта и семейных традиций. Мы создаём нежные десерты и ароматные куличи вручную, с любовью к каждой детали. Оформите предзаказ заранее и подарите себе и близким настоящее праздничное настроение!",
     media: [
-      { href: "/collection-images/paskha.jpeg", isVideo: false },
+      { href: "https://storage.yandexcloud.net/ell-cakes-assets/paskha.jpeg", isVideo: false },
       {
         href: " https://storage.yandexcloud.net/ell-cake-files-prod/IMG_2583.MOV",
         isVideo: true,
